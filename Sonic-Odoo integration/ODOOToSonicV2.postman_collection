@@ -1,0 +1,279 @@
+{
+	"info": {
+		"_postman_id": "4e245e0b-19d3-4e3c-8cec-3aa8abd6d5f5",
+		"name": "ODOO",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "14426708"
+	},
+	"item": [
+		{
+			"name": "ODOO To Sonic",
+			"item": [
+				{
+					"name": "Authentication(Token)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userName\": \"OdooTeam\",\r\n  \"password\": \"Odoo@HMTO\"\r\n  \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://37.61.217.47:5050/HMTOIntegationTest/api/token",
+							"protocol": "http",
+							"host": [
+								"37",
+								"61",
+								"217",
+								"47"
+							],
+							"port": "5050",
+							"path": [
+								"HMTOIntegationTest",
+								"api",
+								"token"
+							]
+						},
+						"description": "Execute the endpoint to get token to use it throught the entire endpoints"
+					},
+					"response": []
+				},
+				{
+					"name": "SendPricelists",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJPZG9vVGVhbSIsImp0aSI6IjYxYzYwOTIwLTE4MmItNDk2Ny05ZjMwLTBmMmZhOTdmOGUwYyIsIklEIjoiNiIsIk5hbWUiOiJPZG9vVGVhbSIsIlJvbGUiOiJVc2VyIiwiZXhwIjoxNzU3NDMyNjE2LCJpc3MiOiJKV1RBdXRoZW50aWNhdGlvblNlcnZlciIsImF1ZCI6IkpXVFNlcnZpY2VQb3N0bWFuQ2xpZW50In0.ImV3Uiv_m91I_YvJBN4yyB_QS6aDp3mZlabJUnlhUBY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n  {\r\n    \"priceListID\": 100,\r\n    \"name\": \"Retail 2025\",\r\n    \"branchID\":\"12\",\r\n    \"tagID\":[\"1\",\"2\",\"3\"],\r\n    \"priceListDetails\": [\r\n      { \"productID\": 111114, \"price\": 29.9, \"taxPrecentage\": 14.0,\"uomid\":1 }\r\n    ]\r\n  }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://37.61.217.47:5050/HMTOIntegationTest/api/v2/PriceList/SendPricelists",
+							"protocol": "http",
+							"host": [
+								"37",
+								"61",
+								"217",
+								"47"
+							],
+							"port": "5050",
+							"path": [
+								"HMTOIntegationTest",
+								"api",
+								"v2",
+								"PriceList",
+								"SendPricelists"
+							]
+						},
+						"description": "//Require token"
+					},
+					"response": []
+				},
+				{
+					"name": "SendProducts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJPZG9vVGVhbSIsImp0aSI6ImIwOTUxZGE0LWNhNDYtNGExZC05MTdiLWU0NDlkMzhhZTdjYyIsIklEIjoiNiIsIk5hbWUiOiJPZG9vVGVhbSIsIlJvbGUiOiJVc2VyIiwiZXhwIjoxNzU3NDMxNTU2LCJpc3MiOiJKV1RBdXRoZW50aWNhdGlvblNlcnZlciIsImF1ZCI6IkpXVFNlcnZpY2VQb3N0bWFuQ2xpZW50In0.-53RDZlIyq9VXU6UtTWizPyfz6g4AKbkfQJcm5FPk0o",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n  {\r\n    \"description\": \"Chocolate chip cookies 12-pack\",\r\n    \"name\": \"Choco Cookies 2\",\r\n    \"categoryID\": 3,\r\n    \"barcode\": \"6223001234567\",\r\n    \"productID\": \"1001\",\r\n    \"uomid\": 2,\r\n    \"categoryName\": \"Snacks\",\r\n    \"brandName\": \"Go Bites\",\r\n    \"brandID\": 7,\r\n    \"uomQty\": 1\r\n  },\r\n  {\r\n    \"description\": \"Orange juice 1L\",\r\n    \"name\": \"OJ 1L\",\r\n    \"categoryID\": 4,\r\n    \"barcode\": \"6223009876543\",\r\n    \"productID\": \"1002\",\r\n    \"uomid\": 1,\r\n    \"categoryName\": \"Beverages\",\r\n    \"brandName\": \"Go Bites\",\r\n    \"brandID\": 7,\r\n    \"uomQty\": 2\r\n  }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://37.61.217.47:5050/HMTOIntegationTest/api/v2/Product/SendProducts",
+							"protocol": "http",
+							"host": [
+								"37",
+								"61",
+								"217",
+								"47"
+							],
+							"port": "5050",
+							"path": [
+								"HMTOIntegationTest",
+								"api",
+								"v2",
+								"Product",
+								"SendProducts"
+							]
+						},
+						"description": "//Require token"
+					},
+					"response": []
+				},
+				{
+					"name": "SendWarehouseTransfers",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJPZG9vVGVhbSIsImp0aSI6IjdmMWZkYmVlLWE5MzUtNGMxMS05ODY1LWJhM2Y5Zjk2OTAwMSIsIklEIjoiNiIsIk5hbWUiOiJPZG9vVGVhbSIsIlJvbGUiOiJVc2VyIiwiZXhwIjoxNzU3OTQwNjU3LCJpc3MiOiJKV1RBdXRoZW50aWNhdGlvblNlcnZlciIsImF1ZCI6IkpXVFNlcnZpY2VQb3N0bWFuQ2xpZW50In0.VAX0Ayg8qxIoJNZSrTRD0aUi4KtHI9oEbaTqON1IJ2w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n  {\r\n    \"TransactionID\": \"WT-2025-0002\",\r\n    \"SourceWarehouseID\": 11,\r\n    \"DestinationWarehouseID\": 20,\r\n    \"Date\": \"2025-09-09T08:08:08\",\r\n    \"branchID\":\"1\",\r\n    \"transactionTypeID\":5,\r\n    \"WarehouseTransferDetails\": [\r\n      { \"ProductID\": \"111114\", \"Qty\": 5, \"LotID\": 7001, \"LineID\": 1 ,\"uomid\":1,\"expiryDate\": \"2025-09-01T08:08:08.794Z\"},\r\n      { \"ProductID\": \"111118\", \"Qty\": 2, \"LotID\": 7002, \"LineID\": 2 ,\"uomid\":1,\"expiryDate\": \"2025-09-15T08:08:08.794Z\"}\r\n    \r\n    ]\r\n  }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://37.61.217.47:5050/HMTOIntegationTest/api/v2/WarehouseTransfer/SendWarehouseTransfers",
+							"protocol": "http",
+							"host": [
+								"37",
+								"61",
+								"217",
+								"47"
+							],
+							"port": "5050",
+							"path": [
+								"HMTOIntegationTest",
+								"api",
+								"v2",
+								"WarehouseTransfer",
+								"SendWarehouseTransfers"
+							]
+						},
+						"description": "//Require token"
+					},
+					"response": []
+				},
+				{
+					"name": "SendWarehouses",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJPZG9vVGVhbSIsImp0aSI6ImIwOTUxZGE0LWNhNDYtNGExZC05MTdiLWU0NDlkMzhhZTdjYyIsIklEIjoiNiIsIk5hbWUiOiJPZG9vVGVhbSIsIlJvbGUiOiJVc2VyIiwiZXhwIjoxNzU3NDMxNTU2LCJpc3MiOiJKV1RBdXRoZW50aWNhdGlvblNlcnZlciIsImF1ZCI6IkpXVFNlcnZpY2VQb3N0bWFuQ2xpZW50In0.-53RDZlIyq9VXU6UtTWizPyfz6g4AKbkfQJcm5FPk0o",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n  {\r\n    \"warehouseID\": 10,\r\n    \"name\": \"Main Warehouse\",\r\n    \"branchID\": \"1\"\r\n  },\r\n  {\r\n    \"warehouseID\": 20,\r\n    \"name\": \"East Warehouse\",\r\n    \"branchID\": \"1\"\r\n  }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://37.61.217.47:5050/HMTOIntegationTest/api/v2/Warehouse/SendWarehouses",
+							"protocol": "http",
+							"host": [
+								"37",
+								"61",
+								"217",
+								"47"
+							],
+							"port": "5050",
+							"path": [
+								"HMTOIntegationTest",
+								"api",
+								"v2",
+								"Warehouse",
+								"SendWarehouses"
+							]
+						},
+						"description": "//Require token"
+					},
+					"response": []
+				},
+				{
+					"name": "SendSalesPerson",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJPZG9vVGVhbSIsImp0aSI6ImIwOTUxZGE0LWNhNDYtNGExZC05MTdiLWU0NDlkMzhhZTdjYyIsIklEIjoiNiIsIk5hbWUiOiJPZG9vVGVhbSIsIlJvbGUiOiJVc2VyIiwiZXhwIjoxNzU3NDMxNTU2LCJpc3MiOiJKV1RBdXRoZW50aWNhdGlvblNlcnZlciIsImF1ZCI6IkpXVFNlcnZpY2VQb3N0bWFuQ2xpZW50In0.-53RDZlIyq9VXU6UtTWizPyfz6g4AKbkfQJcm5FPk0o",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n  {\r\n    \"code\": \"SP-1001\",\r\n    \"name\": \"Ahmed Ali\",\r\n    \"employeeType\": 1,\r\n    \"branchID\": \"1\"\r\n  },\r\n  {\r\n    \"code\": \"SP-1002\",\r\n    \"name\": \"Mona Hassan\",\r\n    \"employeeType\": 2,\r\n    \"branchID\": \"2\"\r\n  }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://37.61.217.47:5050/HMTOIntegationTest/api/v2/SalesPerson/SendSalesPersons",
+							"protocol": "http",
+							"host": [
+								"37",
+								"61",
+								"217",
+								"47"
+							],
+							"port": "5050",
+							"path": [
+								"HMTOIntegationTest",
+								"api",
+								"v2",
+								"SalesPerson",
+								"SendSalesPersons"
+							]
+						},
+						"description": "//Require token"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
